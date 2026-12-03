@@ -1,3 +1,22 @@
+._DirichletRegEnv <- new.env()
+assign("isDEVEL", length(unclass(packageVersion("DirichletReg"))[[1L]]) > 3L, envir = ._DirichletRegEnv)
+
+
+
+.onAttach <- function(libname, pkgname){
+  if(get("isDEVEL", envir = ._DirichletRegEnv)){
+    packageStartupMessage(paste(c(
+      if(interactive()) f_dst(getOption("width")) else NULL,
+      strwrap(gettext("WARNING: This is a development version of \"DirichletReg\""), width = getOption("width"), exdent = 9L),
+      strwrap(gettext("As it might contain bugs, you should use it with care.  If you encounter any problems, please report them here:"), width = getOption("width"), indent = 9L, exdent = 9L),
+      strwrap(gettext("https://github.com/maiermarco/DirichletReg/issues"), width = getOption("width"), indent = 9L, exdent = 9L),
+      if(interactive()) f_dst(getOption("width")) else NULL
+    ), collapse = "\n"), domain = NA)
+  }
+}
+
+
+
 .onUnload <- function(libpath){
   library.dynam.unload(chname = "DirichletReg", libpath = libpath) # unload DirichletReg's DLL
 }

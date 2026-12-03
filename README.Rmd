@@ -11,6 +11,7 @@ knitr::opts_chunk$set(
   )
 
 this_pkg <- read.dcf("DESCRIPTION")[1L, ]
+isDEVEL  <- length(unclass(as.numeric_version(this_pkg["Version"]))[[1L]]) > 3L
 ```
 
 # ``r this_pkg["Package"]``: `r this_pkg["Title"]` in R
@@ -32,6 +33,6 @@ this_pkg <- read.dcf("DESCRIPTION")[1L, ]
 
 ```
 
-Version: `r this_pkg["Version"]` (`r this_pkg["Date"]`)
+Version: `r paste0(this_pkg["Version"], if(isDEVEL) " **unstable**")` (`r this_pkg["Date"]`)
 
 `r format(eval(parse(text=this_pkg["Authors@R"])), style = "md")`
