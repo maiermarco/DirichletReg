@@ -1,5 +1,5 @@
 # library(DirichletReg); library(testthat); .sce()
-if(as.numeric_version(packageDescription("DirichletReg")[["Version"]]) >= as.numeric_version("0.8-0")){
+if(as.numeric_version(packageDescription("DirichletReg")[["Version"]]) >= as.numeric_version("0.7-4.9001")){
 
 test_that("Prepare Data for Tests", {
   AL   <<- ArcticLake["depth"]
