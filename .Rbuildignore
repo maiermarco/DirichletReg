@@ -2,6 +2,7 @@
 .*\.(aux|log|bat|out|nb|bak|lintr)$
 ^(\.codecov\.yml|\.covrignore)$
 ^\.github$
+^\.vscode$
 ^README\.R?md$
 ^.*\.Rproj(\.user)?$
 ^revdep$
