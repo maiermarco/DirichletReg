@@ -13,8 +13,8 @@ knitr::opts_chunk$set(
 this_pkg <- read.dcf("DESCRIPTION")[1L, ]
 isDEVEL  <- length(unclass(as.numeric_version(this_pkg["Version"]))[[1L]]) > 3L
 
-devel_warning <- paste(collapse = "\n", c("> [!IMPORTANT]", "> ",
-  "> WARNING: This is a development version of &ldquo;`DirichletReg`&rdquo;",
+devel_warning <- paste(collapse = "\n", c("> [!CAUTION]", "> ",
+  "> This is a development version of `DirichletReg`!", "> ",
   "> As it might contain bugs, you should use it with care."))
 
 ```
@@ -44,7 +44,6 @@ Version: `r paste0(this_pkg["Version"], if(isDEVEL) " **unstable**")` (`r this_p
 ## Install
 
 Install the released version from CRAN:
-[![CRAN Version](https://www.r-pkg.org/badges/version/DirichletReg)](https://doi.org/10.32614/CRAN.package.DirichletReg)
 
 ```r
 install.packages("DirichletReg")
@@ -53,8 +52,8 @@ install.packages("DirichletReg")
 Or the **unstable** development version from GitHub:
 
 ```r
-# install.packages("remotes")
-remotes::install_github("maiermarco/DirichletReg@devel")
+if(!require("pak")) install.packages("pak")
+pak::pak("maiermarco/DirichletReg@devel")
 ```
 
 ## License
