@@ -14,9 +14,9 @@
 > 
 > As it might contain bugs, you should use it with care.
 
-Version: 0.7-4.9005 ***unstable*** (2026-12-07)
+Version: 0.7-4.9006 ***unstable*** (2026-12-08)
 
-Marco Johannes **Maier** \[cre, aut\] [<img src="data:image/svg+xml;base64,PHN2ZyBlbmFibGUtYmFja2dyb3VuZD0ibmV3IC0xIC0xIDI1NyAyNTciIHZlcnNpb249IjEuMSIgdmlld0JveD0iLTEgLTEgMjU3IDI1NyIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48c3R5bGUgdHlwZT0idGV4dC9jc3MiPi5zdDB7ZmlsbDojQTZDRTM5O30uc3Qxe2ZpbGw6I0ZGRkZGRjt9PC9zdHlsZT48cGF0aCBjbGFzcz0ic3QwIiBkPSJtMjU2IDEyOGMwIDcwLjctNTcuMyAxMjgtMTI4IDEyOHMtMTI4LTU3LjMtMTI4LTEyOCA1Ny4zLTEyOCAxMjgtMTI4IDEyOCA1Ny4zIDEyOCAxMjh6Ii8+PHBhdGggY2xhc3M9InN0MSIgZD0ibTg2LjMgMTg2LjJoLTE1LjR2LTEwNy4xaDE1LjR2MTA3LjF6Ii8+PHBhdGggY2xhc3M9InN0MSIgZD0ibTEwOC45IDc5LjFoNDEuNmMzOS42IDAgNTcgMjguMyA1NyA1My42IDAgMjcuNS0yMS41IDUzLjYtNTYuOCA1My42aC00MS44di0xMDcuMnptMTUuNCA5My4zaDI0LjVjMzQuOSAwIDQyLjktMjYuNSA0Mi45LTM5LjcgMC0yMS41LTEzLjctMzkuNy00My43LTM5LjdoLTIzLjd2NzkuNHoiLz48cGF0aCBjbGFzcz0ic3QxIiBkPSJtODguNyA1Ni44YzAgNS41LTQuNSAxMC4xLTEwLjEgMTAuMXMtMTAuMS00LjYtMTAuMS0xMC4xYzAtNS42IDQuNS0xMC4xIDEwLjEtMTAuMXMxMC4xIDQuNiAxMC4xIDEwLjF6Ii8+PC9zdmc+" alt="ORCID Logo" style="height:2.75ex; vertical-align:-.75ex;" />](https://orcid.org/0000-0002-1715-7456)
+Marco Johannes **Maier** \[cre, aut\] [<img src="man/figures/README-ORCID-logo.svg" alt="ORCID Logo" style="height:2.75ex; vertical-align:-.75ex;" />](https://orcid.org/0000-0002-1715-7456)
 
 ## License
 
@@ -30,7 +30,7 @@ Install the released version from [CRAN](https://cran.r-project.org/package=Diri
 install.packages("DirichletReg")
 ```
 
-Build the **unstable** development version from [GitHub](https://github.com/maiermarco/DirichletReg/tree/devel):
+Build the ***unstable*** development version from [GitHub](https://github.com/maiermarco/DirichletReg/tree/devel):
 
 ```r
 if(!require("pak")) install.packages("pak")
