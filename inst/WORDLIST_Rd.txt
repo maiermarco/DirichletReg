@@ -3,7 +3,6 @@ Aitchison's
 BFGS
 BioConductor
 BugReports
-CI
 collinear
 CRAN
 Cribari
@@ -11,7 +10,6 @@ deparsing
 deviances
 DirichletReg
 distribution's
-DLL
 exponentiated
 Formulae
 formulae

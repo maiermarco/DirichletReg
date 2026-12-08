@@ -50,3 +50,5 @@ S3method("terms", "DirichletRegModel_terms")
 S3method("terms", "summary_DirichletRegModel")
 
 export("print.DirichletRegConfint") ; S3method("print", "DirichletRegConfint")
+
+export("get_DR_caution"); export("set_DR_caution")

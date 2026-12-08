@@ -1,5 +1,22 @@
 ._DirichletRegEnv <- new.env()
 assign("isDEVEL", length(unclass(packageVersion("DirichletReg"))[[1L]]) > 3L, envir = ._DirichletRegEnv)
+assign("print_drop1_message", TRUE, envir = ._DirichletRegEnv)   # arm the drop1-warning when loaded
+
+
+
+get_DR_caution <- function(){
+  c(
+    print_drop1_message = get("print_drop1_message", envir = ._DirichletRegEnv)
+  )
+}
+
+set_DR_caution <- function(print_messages){
+  if(!is.logical(print_messages) || is.na(print_messages)) stop(gettextf("'%s' must be either TRUE or FALSE.", "print_warnings"), domain = NA)
+  assign("print_drop1_message", print_messages, envir = ._DirichletRegEnv)
+  invisible(c(
+    print_drop1_message = get("print_drop1_message", envir = ._DirichletRegEnv)
+  ))
+}
 
 
 

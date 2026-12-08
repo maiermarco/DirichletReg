@@ -65,8 +65,8 @@ Changes in Version 0.8-0:
 
   • Added new return codes from ‘maxLik’.
 
-  • Added documentation on how to disable the ‘drop1()’ warning (see
-    ‘help("drop1.DirichletRegModel")’).
+  • Added documentation on how to disable the ‘drop1()’ message (see
+    ‘help("get_DR_caution")’).
 
   • ‘predict()’ discards weights to estimate parameters for new data (see
     <https://github.com/maiermarco/DirichletReg/pull/15>).

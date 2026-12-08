@@ -86,8 +86,8 @@
   \item{\dots}{further arguments}
 }
 \details{
-  \code{drop1()} issues a caveat once per session (unless you save and restore all objects in your workspace).
-  This can be disabled by wrapping the function call in \code{suppressMessages(drop1(...))}, by setting \code{options(DirichletReg_drop1_NO_warning = TRUE)}, or by creating this (hidden) object \code{._DirichletReg_drop1_warning <- TRUE} in the global environment.
+  \code{drop1()} issues a caveat once per session.
+  This can be disabled by wrapping the function call in \code{suppressMessages(drop1(...))} or calling \code{\link{set_DR_caution}(FALSE)} before this function.
 }
 \value{%
   \code{\link{DirichReg}} returns an object of \code{\link{class}} \code{"DirichletRegModel"}.

@@ -26,7 +26,7 @@
           An example of how to use it has been added to \code{?DirichReg}.
     \item Rewrote the \code{update.DirichletRegModel} method to address issues with scoping.
     \item Verbosity now defaults to \code{getOptions("verbose")} if not specified otherwise.
-    \item General cleanup of the package (old \acronym{CI}-integrations, citations, \ldots).
+    \item General cleanup of the package (old \acronym{\I{CI}}-integrations, citations, \ldots).
           Unused old unexported functions are now deprecated with a warning and will be removed in subsequent versions.
     \item Revision of the documentation.
     \item Better code documentation.
@@ -34,7 +34,7 @@
     \item Many small improvements suggested by \CRANpkg{lintr}.
     \item Added \code{[.DirichletRegData} and \code{[<-.DirichletRegData} methods.
     \item Added new return codes from \CRANpkg{maxLik}.
-    \item Added documentation on how to disable the \code{drop1()} warning (see \code{help("drop1.DirichletRegModel")}).
+    \item Added documentation on how to disable the \code{drop1()} message (see \code{help("get_DR_caution")}).
     \item \code{predict()} discards weights to estimate parameters for new data (see \GithubPR{15}).
     \item Moved \CRANpkg{Formula} from \dQuote{Depends} to \dQuote{Imports}.
   }
@@ -47,7 +47,7 @@
 \section{Changes in Version 0.7-3 (2026-10-16)}{
   \itemize{
     \item \proglang{C}-Routines are now symbols prefixed with \code{C_} (e.g., \code{C_wght_LL_grad_alternative}).
-    \item \code{.onUnload} now also unloads the \acronym{DLL}.
+    \item \code{.onUnload} now also unloads the \acronym{\I{DLL}}.
     \item Changed call to \code{structure()} from the deprecated special name \code{.Dim} to \code{dim}.
   }
 }
