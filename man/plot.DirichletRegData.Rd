@@ -3,7 +3,7 @@
 \alias{plot.DirichletRegData}
 \title{Plot Dirichlet-Distributed Data}
 \description{
-With this function you can plot Dirichlet-distributed data in 2, 3 and 4 dimensions.
+With this function you can plot Dirichlet-distributed data in 2, 3, and 4 dimensions.
 }
 \usage{
 \method{plot}{DirichletRegData}(x, dims, ticks = TRUE, ref.lines = NULL, dim.labels, a2d = list(colored =
@@ -17,8 +17,8 @@ With this function you can plot Dirichlet-distributed data in 2, 3 and 4 dimensi
   \item{ticks}{display ticks?}
   \item{ref.lines}{.}
   \item{dim.labels}{a character vector giving labels for the dimensions/variables}
-  \item{a2d}{a named list of settings for ternary plots (3 variables), see Details}
-  \item{a3d}{a named list of settings for quaternary plots (4 variables), see Details}
+  \item{a2d}{(arguments 2D) a named list of settings for ternary plots (3 variables), see Details}
+  \item{a3d}{(arguments 3D) a named list of settings for quaternary plots (4 variables), see Details}
   \item{rug}{display a rug for a one-dimensional plot (2 variables)}
   \item{reset_par}{reset graphical parameters of \code{\link{DR_data}} after creating a two-dimensional plot (2 variables), see Details}
   \item{\dots}{further graphical arguments as \code{col}, \code{pch}, \code{cex}, \ldots}

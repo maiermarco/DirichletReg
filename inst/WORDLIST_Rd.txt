@@ -18,7 +18,6 @@ formulae
 Hessians
 integrations
 Kevan's
-Laca
 logit
 LRT
 Maier

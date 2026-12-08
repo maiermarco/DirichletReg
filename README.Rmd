@@ -11,6 +11,7 @@ this_pkg  <- read.dcf("DESCRIPTION")[1L, ]
 isDEVEL   <- length(unclass(as.numeric_version(this_pkg["Version"]))[[1L]]) > 3L
 pkg_name  <- this_pkg["Package"]
 pkg_authR <- eval(parse(text = this_pkg["Authors@R"]))
+cran_url  <- sprintf("https://cran.r-project.org/package=%1$s", pkg_name)
 
 
 
@@ -24,9 +25,9 @@ writeLines(sprintf("# `%s`: %s in R\n", pkg_name, this_pkg["Title"]))
 
 
 # Badges
-writeLines('[![CRAN Version](https://www.r-pkg.org/badges/version-last-release/DirichletReg)](https://doi.org/10.32614/CRAN.package.DirichletReg)')
-writeLines('[![CRAN downloads per month](https://cranlogs.r-pkg.org/badges/DirichletReg)](https://doi.org/10.32614/CRAN.package.DirichletReg)')
-writeLines('[![CRAN grand-total](https://cranlogs.r-pkg.org/badges/grand-total/DirichletReg)](https://doi.org/10.32614/CRAN.package.DirichletReg)')
+writeLines(sprintf('[![CRAN Version](https://www.r-pkg.org/badges/version-last-release/DirichletReg)](%s)', cran_url))
+writeLines(sprintf('[![CRAN downloads per month](https://cranlogs.r-pkg.org/badges/DirichletReg)](%s)', cran_url))
+writeLines(sprintf('[![CRAN grand-total](https://cranlogs.r-pkg.org/badges/grand-total/DirichletReg)](%s)', cran_url))
 writeLines('[![CodeFactor](https://www.codefactor.io/repository/github/maiermarco/dirichletreg/badge)](https://www.codefactor.io/repository/github/maiermarco/dirichletreg)')
 writeLines('[![Code Coverage](https://codecov.io/gh/maiermarco/DirichletReg/branch/master/graph/badge.svg)](https://codecov.io/gh/maiermarco/DirichletReg)')
 writeLines('[![GitHub Actions Check and Code Coverage](https://github.com/maiermarco/DirichletReg/actions/workflows/R-CMD-check+covr.yml/badge.svg)](https://github.com/maiermarco/DirichletReg/actions/workflows/R-CMD-check+covr.yml)')
@@ -37,12 +38,12 @@ writeLines("")
 
 # DEVEL-Warning
 if(isDEVEL) writeLines(sprintf(c(
-  "> [!CAUTION]"
-, "> "
-, "> This is a development version of `%s`!"
-, "> "
-, "> As it might contain bugs, you should use it with care."
-, ""), pkg_name))
+  "> [!CAUTION]",
+  "> ",
+  "> This is a development version of `%s`!", 
+  "> ", 
+  "> As it might contain bugs, you should use it with care.", 
+  ""), pkg_name))
 
 
 
@@ -81,17 +82,17 @@ writeLines("")
 
 # Install instructions
 writeLines(sprintf(c(
-'## Install', '', 
-'Install the released version from [CRAN](https://cran.r-project.org/package=%1$s):', 
-'', '```r', 
-'install.packages("%1$s")', 
-'```', '', 
-'Build the ***unstable*** development version from [GitHub](https://github.com/maiermarco/%1$s/tree/devel):', 
-'', '```r', 
-'if(!require("pak")) install.packages("pak")', 
-'pak::pak("maiermarco/%1$s@devel")', 
-'```')
-, pkg_name))
+  '## Install', '', 
+  'Install the released version from [CRAN](%1$s):', 
+  '', '```r', 
+  'install.packages("%2$s")', 
+  '```', '', 
+  'Build the ***unstable*** development version from [GitHub](https://github.com/maiermarco/%2$s/tree/devel):', 
+  '', '```r', 
+  'if(!require("pak")) install.packages("pak")', 
+  'pak::pak("maiermarco/%2$s@devel")', 
+  '```'
+  ), cran_url, pkg_name))
 
 
 

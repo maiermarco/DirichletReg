@@ -3,15 +3,18 @@ assign("isDEVEL", length(unclass(packageVersion("DirichletReg"))[[1L]]) > 3L, en
 
 
 
-.onLoad <- function(libname, pkgname){
+.onAttach <- function(libname, pkgname){
   if(get("isDEVEL", envir = ._DirichletRegEnv)){
     packageStartupMessage(paste(c(
-      if(interactive()) f_dst(getOption("width")) else NULL,
-      strwrap(gettext("WARNING: This is a development version of \"DirichletReg\""), width = getOption("width"), exdent = 9L),
-      strwrap(gettext("As it might contain bugs, you should use it with care."), width = getOption("width"), indent = 9L, exdent = 9L),
-      strwrap(gettext("If you encounter any problems, please report them here:"), width = getOption("width"), indent = 9L, exdent = 9L),
-      strwrap(gettext("https://github.com/maiermarco/DirichletReg/issues"), width = getOption("width"), indent = 9L, exdent = 9L),
-      if(interactive()) f_dst(getOption("width")) else NULL
+      if(interactive()) f_dst(max(60L, getOption("width"))) else NULL,
+      strwrap(width = max(60L, getOption("width")), initial = initial_txt <- sprintf("%s: ", gettext("WARNING")),
+        prefix = strrep(" ", init_txt_len <- nchar(initial_txt)), x = gettextf(fmt = c(
+          "This is a development version of \"%1$s\"",
+          "As it might contain bugs, you should use it with care.",
+          "If you encounter any problems, please report them here:"
+        ), pkgname)),
+      paste0(strrep(" ", init_txt_len), "https://github.com/maiermarco/DirichletReg/issues"),
+      if(interactive()) f_dst(max(60L, getOption("width"))) else NULL
     ), collapse = "\n"), domain = NA)
   }
 }
@@ -34,9 +37,9 @@ blank.trim <- function(x){
 
 
 deparse_formula <- function(frml){
-  if(!inherits(frml, "formula")) stop("\"frml\" is not an instance of class \"formula\".")
+  if(!inherits(frml, "formula")) stop(gettextf("%s is not an instance of class 'formula'.", "'frml'"), domain = NA)
   parts <- as.character(frml)
-  if(length(parts) != 3L || parts[1L] != "~") stop("unexpected error while deparsing a formula object.")
+  if(length(parts) != 3L || parts[1L] != "~") stop("unexpected error while deparsing a 'formula' object.")
   sprintf("%s ~ %s", parts[2L], parts[3L])
 }
 
@@ -75,7 +78,7 @@ na_delete <- function(x){
   } else if(length(dim(x)) == 2L){
     x[rowSums(!is.finite(x)) == 0L, ]
   } else {
-    stop("\"x\" must be a vector or matrix-like object.")
+    stop("'x' must be a vector or matrix-like object.")
   }
 }
 
@@ -89,7 +92,7 @@ na.delete <- function(x){
 make.symmetric <- function(x){
   .Deprecated(msg = "This function is unused and will be removed in future versions.")
   
-  if(nrow(x) != ncol(x)) stop("x must be a square matrix")
+  if(nrow(x) != ncol(x)) stop("'x' must be a square matrix")
   cell.ind <- which(is.na(x), arr.ind = TRUE)
   x[cell.ind] <- x[cell.ind[, 2:1]] # nolint
   x

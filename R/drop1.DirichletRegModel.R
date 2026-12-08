@@ -1,4 +1,4 @@
-### from stats for drop1
+### from stats:::safe_pchisq for stats:::drop1.*
 safe_pchisq <- function(q, df, ...){
   .Deprecated(new = "pchisq(q, ifelse(df <= 0.0, NA_real_, df), ...)", old = "safe_pchisq(q, df, ...)")
   df[df <= 0.0] <- NA
@@ -29,10 +29,13 @@ drop1.DirichletRegModel <- function(
     options(DirichletReg_drop1_NO_warning = TRUE)     # disable in this session
     
     message(paste(c(
-      if(interactive()) f_dst(getOption("width")) else NULL,
-      strwrap(gettext("CAVEAT: drop1() is still an experimental feature."), width = getOption("width"), exdent = 8L),
-      strwrap(gettext("If you plan to use this function, please double-check results, e.g., by comparing two models using anova(). This warning will only be displayed once per session."), width = getOption("width"), indent = 8L, exdent = 8L),
-      if(interactive()) f_dst(getOption("width")) else NULL
+      if(interactive()) f_dst(max(40L, getOption("width"))) else NULL,
+      strwrap(width = max(40L, getOption("width")), initial = initial_txt <- sprintf("%s: ", gettext("CAVEAT")),
+        prefix = strrep(" ", init_txt_len <- nchar(initial_txt)), x = gettextf(fmt = c(
+          "%1$s is still an experimental feature.",
+          "If you plan to use this function, please double-check results, e.g., by comparing two models using %2$s. This warning will only be displayed once per session."
+        ), "drop1()", "anova()")),
+      if(interactive()) f_dst(max(40L, getOption("width"))) else NULL
     ), collapse = "\n"), domain = NA)
   }
   ###
