@@ -1,14 +1,20 @@
 as.matrix.DirichletRegData <- function(x, ...){
   
-  attr(x, "Y.original" ) <- NULL
-  attr(x, "dims"       ) <- NULL
-  attr(x, "dim.names"  ) <- NULL
-  attr(x, "obs"        ) <- NULL
-  attr(x, "valid_obs"  ) <- NULL
-  attr(x, "normalized" ) <- NULL
-  attr(x, "transformed") <- NULL
-  attr(x, "base"       ) <- NULL
-  attr(x, "class"      ) <- NULL
+  # remove all special DirichletReg-attributes from matrix
+  attributes(x)[c(
+    "Y.original",
+    "dims",
+    "dim.names",
+    "obs",
+    "valid_obs",
+    "normalized",
+    "transformed",
+    "base",
+    "class"
+  )] <- NULL
+  
+  # set class attribute
+  class(x) <- c("matrix", "array")
   
   x
 

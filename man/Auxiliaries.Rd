@@ -23,7 +23,7 @@ set_DR_caution(print_messages)
 \examples{
 ALake <- ArcticLake["depth"]
 ALake$AL <- DR_data(ArcticLake[, 1:3])
-mod1 <- DirichReg(AL ~ depth, data = ALake, model = "alternative")
+mod1 <- DirichReg(AL ~ depth, data = ALake)
 
 # if drop1 is called for the first time in this session, a warning will be issued:
 d1res <- drop1(mod1)

@@ -57,7 +57,7 @@
 
 \method{update}{DirichletRegModel}(object, formula., \dots, evaluate = TRUE)
 
-\method{drop1}{DirichletRegModel}(object, scope, test = c("LRT", "none"), k = 2.0, sort = TRUE, \dots)
+\method{drop1}{DirichletRegModel}(object, scope, test = c("LRT", "none"), k = 2.0, sort = TRUE, verbosity = 1L, \dots)
 }
 \arguments{
   \item{x}{an object of class \code{DirichletRegModel}}
@@ -82,7 +82,8 @@
   \item{evaluate}{if \code{FALSE} the updated call will be returned, but not evaluated}
   \item{scope}{defines the scope of variables to be dropped, see \code{\link[stats]{drop1}}}
   \item{test}{defines the type of test for \code{drop1}}
-  \item{sort}{if \code{TRUE}, p-values will be sorted in decreasing order.}
+  \item{sort}{if \code{TRUE}, \eqn{p}{p}-values will be sorted in decreasing order.}
+	\item{verbosity}{prints information about the function's progress, see Details}
   \item{\dots}{further arguments}
 }
 \details{

@@ -72,7 +72,7 @@ DirichReg <- function(
   
   
   Y <- Y_full # TODO check
-  attributes(Y)[c("Y.original", "dims", "dim.names", "obs", "valid_obs", "normalized", "transformed", "base", "class")] <- NULL
+ #attributes(Y)[c("Y.original", "dims", "dim.names", "obs", "valid_obs", "normalized", "transformed", "base", "class")] <- NULL
   Y <- as.matrix(Y)
   
   
@@ -209,7 +209,6 @@ DirichReg <- function(
     starting.vals <- control$sv
   }
   
-  parametrization <- if(repar) "alternative" else  "common"
   
   
   
@@ -273,8 +272,7 @@ DirichReg <- function(
     
   }
   
-  colnames(ALPHA) <- varnames
-  colnames(MU) <- varnames
+  colnames(ALPHA) <- colnames(MU) <- varnames
   
   hessian <- fit_res$hessian
   
@@ -302,7 +300,7 @@ DirichReg <- function(
   
   res <- structure(list(
       call            = this_call,
-      parametrization = parametrization,
+      parametrization = model,
       varnames        = varnames,
       n.vars          = n.vars,
       dims            = length(varnames),
@@ -334,7 +332,7 @@ DirichReg <- function(
       # new components
       terms           = structure(
                           .Data           = list(X = model_terms_X, Z = model_terms_Z, full = model_terms),
-                          parametrization = parametrization,
+                          parametrization = model,
                           class           = "DirichletRegModel_terms"
                         ),
       levels          = list(

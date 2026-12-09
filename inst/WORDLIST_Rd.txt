@@ -1,8 +1,6 @@
 Aitchison
 Aitchison's
 BFGS
-BioConductor
-BugReports
 collinear
 CRAN
 Cribari
@@ -34,7 +32,6 @@ Raphson
 reparametrized
 subcomposition
 Subcompositions
-Thieme
 unexported
 Verkuilen
 Zeileis

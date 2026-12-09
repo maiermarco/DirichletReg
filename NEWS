@@ -65,6 +65,9 @@ Changes in Version 0.8-0:
 
   • Added new return codes from ‘maxLik’.
 
+  • Refactored ‘drop1’, fixed an error when ‘sort’ is ‘TRUE’ and ‘test !=
+    "LRT"’, and added a ‘verbosity’ argument.
+
   • Added documentation on how to disable the ‘drop1()’ message (see
     ‘help("get_DR_caution")’).
 
