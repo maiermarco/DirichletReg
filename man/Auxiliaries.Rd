@@ -25,12 +25,12 @@ ALake <- ArcticLake["depth"]
 ALake$AL <- DR_data(ArcticLake[, 1:3])
 mod1 <- DirichReg(AL ~ depth, data = ALake)
 
-# if drop1 is called for the first time in this session, a warning will be issued:
+# if drop1 is called for the first time in a session, a message will be printed:
 d1res <- drop1(mod1)
 
-# get_DR_caution reports that "print_drop1_message" is FALSE, so nothing is printed:
+# get_DR_caution() reports that "msg_drop1" is FALSE, so ...
 get_DR_caution()
-# drop1 does not print a the message:
+# ... drop1 does not print a the message:
 d1res <- drop1(mod1)
 
 # using set_DR_caution to switch on all messages and drop1 prints it again:

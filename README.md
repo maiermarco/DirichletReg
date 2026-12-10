@@ -14,7 +14,7 @@
 > 
 > As it might contain bugs, you should use it with care.
 
-Version: 0.7-4.9009 ***unstable*** (2026-12-09)
+Version: 0.7-4.9010 ***unstable*** (2026-12-10)
 
 Marco Johannes **Maier** \[cre, aut\] [<img src="man/figures/README-ORCID-logo.svg" alt="ORCID Logo" style="height:2.75ex; vertical-align:-.75ex;" />](https://orcid.org/0000-0002-1715-7456)
 

@@ -1,27 +1,37 @@
 ._DirichletRegEnv <- new.env()
-assign("isDEVEL", length(unclass(packageVersion("DirichletReg"))[[1L]]) > 3L, envir = ._DirichletRegEnv)
-assign("print_drop1_message", TRUE, envir = ._DirichletRegEnv)   # arm the drop1-warning when loaded
+
+set_DR_env <- function(element, value){ assign(element, value, envir = ._DirichletRegEnv) }
+get_DR_env <- function(element){ get(element, envir = ._DirichletRegEnv) }
+
+set_DR_env("msg_drop1", TRUE)   # arm the drop1-warning when loaded
 
 
 
 get_DR_caution <- function(){
   c(
-    print_drop1_message = get("print_drop1_message", envir = ._DirichletRegEnv)
+    msg_drop1 = get_DR_env("msg_drop1")
   )
 }
 
 set_DR_caution <- function(print_messages){
-  if(!is.logical(print_messages) || is.na(print_messages)) stop(gettextf("'%s' must be either TRUE or FALSE.", "print_warnings"), domain = NA)
-  assign("print_drop1_message", print_messages, envir = ._DirichletRegEnv)
+  if(!is.logical(print_messages) || anyNA(print_messages)) stop(gettextf("%s must be either TRUE or FALSE.", sQuote("print_warnings")), domain = NA)
+  set_DR_env("msg_drop1", print_messages)
   invisible(c(
-    print_drop1_message = get("print_drop1_message", envir = ._DirichletRegEnv)
+    msg_drop1 = get_DR_env("msg_drop1")
   ))
 }
 
 
 
+.onLoad <- function(libname, pkgname){
+  # set the internal variable isDEVEL for additional messages etc.
+  set_DR_env("lib_loc", libname)
+  set_DR_env("pkg_ver", packageVersion(pkg = pkgname, lib.loc = libname))
+  set_DR_env("isDEVEL", length(unclass(get_DR_env("pkg_ver"))[[1L]]) > 3L)
+}
+
 .onAttach <- function(libname, pkgname){
-  if(get("isDEVEL", envir = ._DirichletRegEnv)){
+  if(get_DR_env("isDEVEL")){
     packageStartupMessage(paste(c(
       if(interactive()) f_dst(max(60L, getOption("width"))) else NULL,
       strwrap(width = max(60L, getOption("width")), initial = initial_txt <- sprintf("%s: ", gettext("WARNING")),
@@ -154,14 +164,13 @@ maxLik_code_msg <- function(maxLik_code){
   
   if(maxLik_code %notin% c(1L, 2L, 8L)){
     if(msg != "UNKNOWN CODE"){
-      warning(gettextf(
-        "Possible convergence problems!\n  Code %d: %s\n  help(\"returnCode\", package = \"maxLik\") # See Section \"Details\"",
-        maxLik_code,
-        dQuote(msg)
-      ), call. = FALSE, domain = NA)
+      warning(paste(strwrap(gettextf(
+        c("Possible convergence problems!", "%1$s code %2$d: %3$s, see", "%4$s # Section 'Details'"),
+        sQuote("maxLik"), maxLik_code, dQuote(msg), "help(\"returnCode\", package = \"maxLik\")"
+      ), width = getOption("width")), collapse = "\n"), call. = FALSE, domain = NA)
     } else {
-      warning(gettextf("Unknown maxLik-Code %d. Please report this at", maxLik_code),
-        "\n  https://github.com/maiermarco/DirichletReg/issues", call. = FALSE, domain = NA)
+      warning(paste(strwrap(gettextf("Unknown %1$s code %2$d. Please report this at", sQuote("maxLik"), maxLik_code), width = getOption("width")), collapse = "\n"),
+        "\nhttps://github.com/maiermarco/DirichletReg/issues", call. = FALSE, domain = NA)
     }
   }
 

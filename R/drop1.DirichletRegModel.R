@@ -25,8 +25,8 @@ drop1.DirichletRegModel <- function(
 ){
   
   ### print caveat
-  if(get("print_drop1_message", envir = ._DirichletRegEnv) && !exists("._DirichletReg_drop1_warning", where = ".GlobalEnv")){ # keep ._DirichletReg_drop1_warning for legacy code
-    assign("print_drop1_message", FALSE, envir = ._DirichletRegEnv) # disable in this session
+  if(get_DR_env("msg_drop1") && !exists("._DirichletReg_drop1_warning", where = ".GlobalEnv")){ # keep ._DirichletReg_drop1_warning for legacy code
+    set_DR_env("msg_drop1", FALSE) # disable in this session
     
     message(paste(c(
       if(interactive()) f_dst(max(40L, getOption("width"))) else NULL,
