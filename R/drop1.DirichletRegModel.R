@@ -163,7 +163,7 @@ drop1.DirichletRegModel <- function(
   
   class(aod) <- c("anova", "data.frame")
   
-  attr(aod, "heading") <- c(gettext("Single term deletions"), paste0("\n", gettext("Model"), ":"), deparse_formula(formula(object)))
+  attr(aod, "heading") <- c(gettext("Single term deletions"), paste0("\n", gettext("Model"), ":"), deparse(formula(object), width.cutoff = getOption("deparse.cutoff", 60L)))
   
   aod
 

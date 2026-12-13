@@ -1,0 +1,38 @@
+# This CITATION.cff file was generated with cffinit.
+# https://citation-file-format.github.io/cff-initializer-javascript/
+cff-version: 1.2.0
+title: 'DirichletReg: Dirichlet Regression'
+message: >-
+  Please cite the software and article as outlined here or
+  use citation("DirichletReg") in R.
+type: software
+authors:
+  - given-names: Marco Johannes
+    family-names: Maier
+    orcid: 'https://orcid.org/0000-0002-1715-7456'
+identifiers:
+  - type: doi
+    value: 10.32614/CRAN.package.DirichletReg
+    description: CRAN-Release of DirichletReg
+  - type: url
+    value: 'https://github.com/maiermarco/DirichletReg/tree/devel'
+    description: Development version of DirichletReg
+repository-code: 'https://github.com/maiermarco/DirichletReg'
+keywords:
+  - Dirichlet Regression
+license: GPL-2.0-or-later
+version: 0.7-4.9011
+date-released: '2026-12-13'
+references:
+  - type: report
+    authors:
+      - given-names: Marco Johannes
+        family-names: Maier
+    doi: 10.57938/ad3142d3-2fcd-4c37-aec6-8e0bd7d077e1
+    title: 'DirichletReg: Dirichlet Regression for Compositional Data in R'
+    year: 2014
+    institution:
+      name: WU Vienna University of Economics and Business
+      city: Vienna
+    collection-title: Research Report Series/Department of Statistics and Mathematics
+    number: 125

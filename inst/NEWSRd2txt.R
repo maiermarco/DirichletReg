@@ -10,7 +10,6 @@ for(drm in ls(DirichletReg_macros, all.names = TRUE)){
 }; rm(DirichletReg_macros)
 
 
-
 aspell_R   <- aspell(package_grep("\\.R$"), filter = "R", control = .aspell_control("WORDLIST_R.txt"))
 aspell_Rd  <- aspell(sapply(package_grep("\\.Rd$"), parse_Rd, macros = macros_env), filter = list("Rd", drop = "\\references"), control = .aspell_control("WORDLIST_Rd.txt"))
 #aspell_pot <- aspell(package_grep("\\.pot$"), filter = "pot", control = .aspell_control())
@@ -49,4 +48,11 @@ compactPDF("NEWS.pdf", gs_quality="printer", verbose = TRUE)
 
 
 
+# build CITATION.cff
+pkg_desc <- read.dcf("../DESCRIPTION")[1L, ]
+writeLines(sprintf(readLines("build_CITATION-cff.yaml"), pkg_desc["Version"], pkg_desc["Date"]), con = "../CITATION.cff")
+
+
+
+# build README.md
 knitr::knit(input = "../README.Rmd", output = "../README.md")
