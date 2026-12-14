@@ -1,5 +1,3 @@
-# This CITATION.cff file was generated with cffinit.
-# https://citation-file-format.github.io/cff-initializer-javascript/
 cff-version: 1.2.0
 title: 'DirichletReg: Dirichlet Regression'
 message: >-
@@ -21,8 +19,8 @@ repository-code: 'https://github.com/maiermarco/DirichletReg'
 keywords:
   - Dirichlet Regression
 license: GPL-2.0-or-later
-version: 0.7-4.9011
-date-released: '2026-12-13'
+version: 0.7-4.9012
+date-released: '2026-12-14'
 references:
   - type: report
     authors:

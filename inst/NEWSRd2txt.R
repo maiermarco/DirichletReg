@@ -1,4 +1,5 @@
 library(tools)
+options(useFancyQuotes = TRUE)
 
 package_grep <- function(regex){ grep("revdep", dir("..", pattern = regex, recursive = TRUE, full.names = TRUE), invert = TRUE, value = TRUE) }
 .aspell_control <- function(wordlist) c("--master=en_US", if(missing(wordlist)) NULL else sprintf("--add-wordlists=%s", wordlist))
@@ -50,7 +51,7 @@ compactPDF("NEWS.pdf", gs_quality="printer", verbose = TRUE)
 
 # build CITATION.cff
 pkg_desc <- read.dcf("../DESCRIPTION")[1L, ]
-writeLines(sprintf(readLines("build_CITATION-cff.yaml"), pkg_desc["Version"], pkg_desc["Date"]), con = "../CITATION.cff")
+writeLines(sprintf(grep("^[^#]", readLines("build_CITATION-cff.yaml"), value = TRUE), pkg_desc["Version"], pkg_desc["Date"]), con = "../CITATION.cff")
 
 
 
