@@ -1,7 +1,7 @@
 Package: DirichletReg
 Type: Package
-Version: 0.7-4.9012
-Date: 2026-12-14
+Version: 0.7-4.9013
+Date: 2026-12-15
 Title: Dirichlet Regression
 Description: Implements Dirichlet regression models.
 Authors@R: person(given   = c("Marco", "Johannes"),

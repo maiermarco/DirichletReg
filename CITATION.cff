@@ -19,8 +19,8 @@ repository-code: 'https://github.com/maiermarco/DirichletReg'
 keywords:
   - Dirichlet Regression
 license: GPL-2.0-or-later
-version: 0.7-4.9012
-date-released: '2026-12-14'
+version: 0.7-4.9013
+date-released: '2026-12-15'
 references:
   - type: report
     authors:

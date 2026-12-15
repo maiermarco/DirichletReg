@@ -1,0 +1,16 @@
+Chisq
+dataClasses
+df
+DirichletReg
+DirichletRegData
+DirichletRegModel
+DirichMix
+DirichReg
+param
+predvars
+rgl
+rowsums
+tol
+trafo
+xlim
+ylim

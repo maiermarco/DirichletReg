@@ -30,7 +30,7 @@ Changes in Version 0.8-0:
   • ‘DirichReg()’ now evaluates the ‘formula’ object in the parent frame to
     ensure that character-to-formula and similar applications can be processed
     correctly (see <https://github.com/maiermarco/DirichletReg/issues/4>).
-    Dot-formulas (e.g., ‘y ~ .’) are handled correctly now (see
+    Dot-formulae (e.g., ‘y ~ .’) are handled correctly now (see
     <https://github.com/maiermarco/DirichletReg/pull/16> by Mark Colley
     (@M-Colley)).
 
